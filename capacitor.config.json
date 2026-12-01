@@ -1,0 +1,6 @@
+{
+  "appId": "com.deborah.librarystudio",
+  "appName": "DEBORAH Library Studio",
+  "webDir": "app",
+  "bundledWebRuntime": false
+}

@@ -1,4 +1,22 @@
-# DEBORAH Library Studio — desktop build (Windows and macOS)
+# DEBORAH Library Studio — desktop and mobile builds
+
+## Android
+
+1. Run `npm install`.
+2. Run `npm run mobile:android:build`.
+3. Install the debug APK from `android/app/build/outputs/apk/debug/app-debug.apk`, or run `npm run mobile:android` to open Android Studio.
+
+For Play Store distribution, open the Android project in Android Studio and generate a signed Android App Bundle (AAB).
+
+## iPhone
+
+1. Install Xcode and CocoaPods on macOS.
+2. Run `npm run mobile:ios`.
+3. Open the project in Xcode, select your signing team, and run on a simulator/device.
+
+iOS apps require an Apple Developer account for App Store and TestFlight distribution.
+
+This Mac does not currently have Xcode or CocoaPods, so the iOS project and IPA can only be created on a Mac with the complete Apple developer toolchain.
 
 This wraps `app/index.html` (the whole offline app) in an Electron window and packages it
 as a Windows installer and a portable `.exe`.
