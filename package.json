@@ -2,7 +2,7 @@
   "name": "deborah-library-studio",
   "productName": "DEBORAH Library Studio",
   "version": "2.20.0",
-  "description": "Offline barcode library studio \u2014 catalog, circulation, gate tracker and OPAC.",
+  "description": "Offline barcode library studio — catalog, circulation, gate tracker and OPAC.",
   "main": "main.js",
   "author": "Your Name",
   "license": "UNLICENSED",
@@ -13,11 +13,27 @@
     "dist": "electron-builder --win",
     "dist:installer": "electron-builder --win nsis",
     "dist:portable": "electron-builder --win portable",
-    "dist:mac": "electron-builder --mac"
+    "dist:mac": "electron-builder --mac",
+    "mobile:sync": "npm run mobile:prepare && npx cap sync",
+    "mobile:prepare": "node scripts/prepare-mobile.js",
+    "mobile:android": "npm run mobile:sync && npx cap open android",
+    "mobile:ios": "npm run mobile:sync && npx cap open ios",
+    "mobile:android:build": "npm run mobile:sync && node scripts/build-android.js",
+    "mobile:assets": "npx capacitor-assets generate --iconBackgroundColor '#0d2b1e' --iconBackgroundColorDark '#0d2b1e' --splashBackgroundColor '#0d2b1e' --splashBackgroundColorDark '#0d2b1e'"
   },
   "devDependencies": {
+    "@capacitor/assets": "^4.0.0",
+    "@capacitor/cli": "^7.4.3",
     "electron": "^33.2.0",
     "electron-builder": "^25.1.8"
+  },
+  "dependencies": {
+    "@capacitor/android": "^7.4.3",
+    "@capacitor/core": "^7.4.3",
+    "@capacitor/filesystem": "^7.1.4",
+    "@capacitor/ios": "^7.4.3",
+    "@capacitor/share": "^7.0.2",
+    "@capacitor/status-bar": "^7.0.3"
   },
   "build": {
     "appId": "com.deborah.librarystudio",
